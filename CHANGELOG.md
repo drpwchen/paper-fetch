@@ -5,6 +5,26 @@ All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.15.0] — 2026-12-09 — APA journals (10.1176, psychiatryonline.org) get a route (issue #8)
+
+`library_session.py fetch 10.1176/ajp.2006.163.11.1905` ended at exit 6 ("no route serves that
+host"): *Am J Psychiatry*, *Psychiatric Services* and the other APA Publishing journals had no
+`ROUTES` entry. Reported, and the route confirmed working, by @drivysu.
+
+### Added
+- `ROUTES["10.1176"]`: `tpl`, `psychiatryonline.org`, `/doi/pdf/{doi}` (an Atypon site). Confirmed
+  through a library proxy, headless, on five 10.1176 DOIs with `--title` matching at 100 %.
+  No `holdings_pub` yet — the A-Z platform name is unverified, and a pattern matching nothing
+  would read as a 0-journal platform and trigger the false "疑無訂閱" single-attempt.
+
+### Fixed
+- `paper_fetch.py`'s failure footer printed the "Wiley 付費可直接" `pdfdirect` URL for every DOI;
+  it now appears only for Wiley prefixes (10.1002, 10.1111).
+
+### Tests
+- `tests/test_apa_route.py`: the 10.1176 route is picked directly (no doi.org lookup) and builds
+  the `psychiatryonline.org/doi/pdf/<doi>` URL; the Wiley hint is Wiley-only. No network.
+
 ## [1.14.0] — 2026-11-21 — `reddit.auto_post`: a standing permission, off by default
 
 ### Added

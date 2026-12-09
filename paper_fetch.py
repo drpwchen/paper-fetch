@@ -1150,8 +1150,9 @@ def run_ladder(doi, out, title=None):
         print(f"  {resolver}")
     else:
         print("  設定 config.yaml 的 institution.sfx_base 可在此印出你機構的 SFX 連結。")
-    print("  Wiley 付費可直接: https://onlinelibrary.wiley.com/doi/pdfdirect/"
-          f"{doi}?download=true（機構 IP/session 下）")
+    if doi.lower().startswith(("10.1002", "10.1111")):     # a Wiley URL for a non-Wiley DOI is noise (issue #8)
+        print("  Wiley 付費可直接: https://onlinelibrary.wiley.com/doi/pdfdirect/"
+              f"{doi}?download=true（機構 IP/session 下）")
     return {"schema": 1, "doi": doi, "ok": False, "route": None, "tried": tried,
             "bytes": 0, "sha256": None, "path": None, "resolver_url": resolver,
             "partial_path": partial_path, "reject_reason": reject_reason,

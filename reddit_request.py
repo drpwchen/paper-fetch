@@ -110,7 +110,7 @@ import requests
 
 from paper_config import CFG
 
-VERSION = "1.14.0"
+VERSION = "1.15.0"
 _R = {
     "subreddit": "Scholar",
     "state_dir": "",

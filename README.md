@@ -93,7 +93,7 @@ working code:
 
 | Shape | How it works | DOI prefixes |
 |---|---|---|
-| **template** (`kind: tpl`) | build the PDF URL from a host + path template; a bot wall on the headless request path gets one retry as a real page navigation + in-page `fetch()` | `10.1002`/`10.1111` Wiley · `10.1007`/`10.1186` Springer/BMC · `10.1056` NEJM · `10.1177` Sage (+ `10.4187` Respiratory Care, at Sage since 2025) · `10.1080` T&F · `10.2214` AJR · `10.1148` Radiology/RSNA · `10.1142` World Scientific |
+| **template** (`kind: tpl`) | build the PDF URL from a host + path template; a bot wall on the headless request path gets one retry as a real page navigation + in-page `fetch()` | `10.1002`/`10.1111` Wiley · `10.1007`/`10.1186` Springer/BMC · `10.1056` NEJM · `10.1177` Sage (+ `10.4187` Respiratory Care, at Sage since 2025) · `10.1080` T&F · `10.2214` AJR · `10.1148` Radiology/RSNA · `10.1142` World Scientific · `10.1176` APA Publishing (psychiatryonline.org) |
 
 A prefix that is not in the table is not yet "no route": journals move publishers and keep their
 DOI prefix, so `fetch` resolves `doi.org` once and, when the landing host belongs to a listed

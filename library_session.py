@@ -263,6 +263,13 @@ ROUTES: dict[str, dict] = {
     "10.2214": {"kind": "tpl", "host": "www.ajronline.org",       "path": "/doi/pdf/{doi}?download=true"},        # AJR (Atypon) ✅ (meta route has no citation_pdf_url)
     "10.1148": {"kind": "tpl", "host": "pubs.rsna.org",           "path": "/doi/pdf/{doi}?download=true", "holdings_pub": "radiological"},        # Radiology / RSNA ✅
     "10.1142": {"kind": "tpl", "host": "www.worldscientific.com", "path": "/doi/pdf/{doi}?download=true", "holdings_pub": "world scientific"},        # World Scientific ✅
+    # APA Publishing (Am J Psychiatry, Psychiatric Services, J Neuropsychiatry, …) on
+    # psychiatryonline.org — Atypon, so the usual /doi/pdf endpoint (issue #8). Confirmed by the
+    # reporter through a proxy, headless, five 10.1176 DOIs, `--title` match 100 %. Note the path
+    # carries NO `?download=true` (that is what was tested). No `holdings_pub` on purpose: the
+    # platform string is unverified, and a pattern that matches nothing counts as a platform with
+    # 0 journals → a false "疑無訂閱" single-attempt. Add it once your A-Z table's publisher name is known.
+    "10.1176": {"kind": "tpl", "host": "psychiatryonline.org",    "path": "/doi/pdf/{doi}"},        # APA Publishing ✅ (issue #8)
     # --- meta (resolver → citation_pdf_url) ---
     "10.1001": {"kind": "meta"},                                 # JAMA Network ✅
     "10.1093": {"kind": "meta"},                                 # Oxford (OUP) ✅
