@@ -5,6 +5,18 @@ All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.15.1] — 2026-12-19 — `secret set` trims whitespace around the value
+
+### Fixed
+- `library_session.py secret set` stored a pasted value as is. An Elsevier TDM key saved with a
+  leading tab made `requests` refuse the header, so every call failed before it was sent and the
+  log said only "Elsevier 連線失敗". Leading and trailing whitespace is now removed before
+  storing (prompt and pipe alike); whitespace inside the value is kept, and a value that is only
+  whitespace counts as empty. Keys already stored are not touched: run `secret set` again.
+
+### Tests
+- `tests/test_secret_set_strip.py`: prompt, pipe, inner space, whitespace-only. No real store.
+
 ## [1.15.0] — 2026-12-09 — APA journals (10.1176, psychiatryonline.org) get a route (issue #8)
 
 `library_session.py fetch 10.1176/ajp.2006.163.11.1905` ended at exit 6 ("no route serves that

@@ -2857,7 +2857,10 @@ def secret_cli(args: list[str]) -> int:
         import getpass
         value = getpass.getpass(f"{name} (input hidden): ")
     else:
-        value = sys.stdin.readline().rstrip("\r\n")
+        value = sys.stdin.readline()
+    # A key pasted from a web page can bring a tab or space along; `requests` then refuses
+    # the header and the route reads like a network failure.
+    value = value.strip()
     if not value:
         print("empty value — nothing stored", file=sys.stderr)
         return 1
